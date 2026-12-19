@@ -1,28 +1,55 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
     <title>jujimeizuo · home</title>
+    <script>
+        // Apply the saved or system theme before the first paint.
+        const systemTheme = window.matchMedia('(prefers-color-scheme: dark)');
+        let preference;
+        try {
+            const saved = localStorage.getItem('theme');
+            if (saved === 'light' || saved === 'dark') preference = saved;
+        } catch {
+            // Storage may be unavailable in private browsing.
+        }
+        const dark = preference ? preference === 'dark' : systemTheme.matches;
+        document.documentElement.classList.toggle('dark-mode', dark);
+    </script>
     <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
     <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <meta name="description" content="Personal Homepage of jujimeizuo - Computer Science, 3D Vision, Runner.">
+    <meta name="description" content="Experience, running personal bests, blog and notes by jujimeizuo.">
+    <link rel="canonical" href="https://jujimeizuo.cn/">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jujimeizuo.cn/">
+    <meta property="og:title" content="jujimeizuo · home">
+    <meta property="og:description" content="Experience, running personal bests, blog and notes by jujimeizuo.">
+    <meta property="og:image" content="https://jujimeizuo.cn/img/preview.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="jujimeizuo’s profile photo and homepage address">
+    <meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 
     <main class="container">
         <header class="profile-header">
-            <img src="img/head.png" alt="jujimeizuo" class="avatar">
+            <img src="img/head.webp" alt="" width="88" height="88" class="avatar">
             <h1 class="name">jujimeizuo</h1>
             <div class="tagline-container">
                 <div class="tagline-row">
-                    <span class="univ-name"><a href="http://www.zjgsu.edu.cn/" target="_blank" class="highlight">ZJSU</a></span>
+                    <a href="https://www.zjgsu.edu.cn/" target="_blank" rel="noopener noreferrer" class="highlight univ-name" aria-describedby="zjsu-name">ZJSU</a>
+                    <span class="school-tooltip" role="tooltip" id="zjsu-name">Zhejiang Gongshang University</span>
                     <div class="tags">
                         <span class="tag">CS</span> <span class="tag">ACM</span>
                     </div>
                 </div>
                 <div class="tagline-row">
-                    <span class="univ-name"><a href="https://www.jiangnan.edu.cn/" target="_blank" class="highlight">JNU</a></span>
+                    <a href="https://www.jiangnan.edu.cn/" target="_blank" rel="noopener noreferrer" class="highlight univ-name" aria-describedby="jnu-name">JNU</a>
+                    <span class="school-tooltip" role="tooltip" id="jnu-name">Jiangnan University</span>
                     <div class="tags">
                         <span class="tag">CS</span> <span class="tag">3DGS</span> <span class="tag">SLAM</span>
                     </div>
@@ -30,80 +57,71 @@
             </div>
         </header>
 
-        <section class="about-section">
+        <section>
             <h2>Experience</h2>
-            <div class="about-container">
-                <div class="work-row">
-                    <span class="work-label">2026.06 - Now</span>
-                    <span class="work-company">@ <a href="https://www.sensetime.com/" target="_blank" class="highlight">SenseTime</a></span>
-                    <div class="work-tags">
+            <ul class="experience">
+                <li class="work-row">
+                    <a href="https://www.sensetime.com/" target="_blank" rel="noopener noreferrer" class="highlight">SenseTime</a>
+                    <span class="work-label"><time datetime="2026-06">Jun 2026</time> – Present</span>
+                    <div class="tags">
                         <span class="tag">Infra</span>
-                        <span class="tag">Sys</span>
+                        <span class="tag">Systems</span>
                         <span class="tag">Storage</span>
                     </div>
-                </div>
-                <div class="work-row">
-                    <span class="work-label">2023.02 - 2023.05</span>
-                    <span class="work-company">@ <a href="https://www.xgrids.com/" target="_blank" class="highlight">XGrids</a></span>
-                    <div class="work-tags">
+                </li>
+                <li class="work-row">
+                    <a href="https://www.xgrids.com/" target="_blank" rel="noopener noreferrer" class="highlight">XGrids</a>
+                    <span class="work-label"><time datetime="2023-02">Feb 2023</time> – <time datetime="2023-05">May 2023</time></span>
+                    <div class="tags">
                         <span class="tag">Intern</span>
                         <span class="tag">C++</span>
                     </div>
-                </div>
-            </div>
+                </li>
+            </ul>
         </section>
 
-        <section class="stats-section">
+        <section class="running">
             <h2>Personal Bests</h2>
             <div class="stats-grid">
                 <div class="stat-item">
-                    <span class="stat-label">5KM</span>
-                    <span class="stat-value">23"52</span>
+                    <span class="stat-label">5K</span>
+                    <time class="stat-value" datetime="PT23M52S">23:52</time>
                 </div>
                 <div class="stat-item">
-                    <span class="stat-label">10KM</span>
-                    <span class="stat-value">52"50</span>
+                    <span class="stat-label">10K</span>
+                    <time class="stat-value" datetime="PT52M50S">52:50</time>
                 </div>
                 <div class="stat-item">
-                    <span class="stat-label">21.0975KM</span>
-                    <span class="stat-value">2'49"34</span>
+                    <span class="stat-label">Half<span class="sr-only"> marathon</span></span>
+                    <time class="stat-value" datetime="PT2H49M34S">2:49:34</time>
                 </div>
                 <div class="stat-item">
-                    <span class="stat-label">42.195KM</span>
-                    <span class="stat-value">None</span>
+                    <span class="stat-label">Full<span class="sr-only"> marathon</span></span>
+                    <span class="stat-value no-result">None</span>
                 </div>
             </div>
         </section>
 
-        <!-- <section class="skills-section">
-            <h2>Interests</h2>
-            <div class="skills-list">
-            </div>
-        </section> -->
-
-        <nav class="links-section">
+        <nav class="links-section" aria-label="Personal links">
             <ul>
-                <li><a href="https://github.com/jujimeizuo/" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img src="img/github.svg" alt="GitHub"></a></li>
-                <li><a href="https://blog.jujimeizuo.cn/" target="_blank" rel="noopener noreferrer" aria-label="Blog"><img src="img/blog.svg" alt="Blog"></a></li>
-                <li><a href="https://note.jujimeizuo.cn/" target="_blank" rel="noopener noreferrer" aria-label="Note"><img src="img/note.svg" alt="Note"></a></li>
-                <!-- <li><a href="https://twitter.com/jujimeizuo/" target="_blank" rel="noopener noreferrer" aria-label="Twitter"><img src="img/x.svg" alt="Twitter"></a></li> -->
-                <li><a href="https://t.me/jujimeizuo/" target="_blank" rel="noopener noreferrer" aria-label="Telegram"><img src="img/telegram.svg" alt="Telegram"></a></li>
-                <!-- <li><a href="http://wpa.qq.com/msgrd?v=3&uin=3058852685&site=qq&menu=yes" target="_blank" rel="noopener noreferrer" aria-label="QQ"><img src="img/qq.svg" alt="QQ"></a></li> -->
-                <li><a href="mailto:jujimeizuo@gmail.com" aria-label="Gmail"><img src="img/gmail.svg" alt="Gmail"></a></li>
-                <li><a href="https://run.jujimeizuo.cn/" target="_blank" rel="noopener noreferrer" aria-label="Run"><img src="img/activity.svg" alt="Run"></a></li>
+                <li><a href="https://github.com/jujimeizuo/" target="_blank" rel="noopener noreferrer"><img src="img/github.svg" alt="">GitHub</a></li>
+                <li><a href="https://blog.jujimeizuo.cn/" target="_blank" rel="noopener noreferrer"><img src="img/blog.svg" alt="">Blog</a></li>
+                <li><a href="https://note.jujimeizuo.cn/" target="_blank" rel="noopener noreferrer"><img src="img/note.svg" alt="">Notes</a></li>
+                <li><a href="https://t.me/jujimeizuo/" target="_blank" rel="noopener noreferrer"><img src="img/telegram.svg" alt="">Telegram</a></li>
+                <li><a href="mailto:jujimeizuo@gmail.com"><img src="img/gmail.svg" alt="">Email</a></li>
+                <li><a href="https://run.jujimeizuo.cn/" target="_blank" rel="noopener noreferrer"><img src="img/activity.svg" alt="">Running</a></li>
             </ul>
         </nav>
     </main>
 
     <footer class="site-footer">
-        <p>Copyright &copy; 2020-2026 jujimeizuo</p>
-        <p><a href="https://beian.miit.gov.cn/" target="_blank">浙ICP备2021035172号-1</a></p>
+        <p>&copy; 2020–2026 jujimeizuo</p>
+        <p lang="zh-CN"><a href="https://beian.miit.gov.cn/" target="_blank">浙ICP备2021035172号-1</a></p>
     </footer>
-    <button id="theme-toggle" aria-label="Toggle Dark Mode">
+    <button id="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
 
         <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
         <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
     </button>
-    <script src="script.js"></script>
 </body>
 </html>
